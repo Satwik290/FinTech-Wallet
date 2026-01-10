@@ -89,3 +89,27 @@ fintech-platform/
     │   ├── retry.worker.ts
     │   └── redis.ts
     └── package.json
+
+
+
+detailed
+FinTech-Wallet/
+│
+├── client/                 ← React Frontend
+│
+└── server/                 ← All backend microservices (monorepo)
+    │
+    ├── apps/               ← All runnable services
+    │   ├── gateway/        ← Public entry
+    │   ├── auth/           ← Login & OTP
+    │   ├── wallet/         ← Balance
+    │   ├── payment/        ← Add / Withdraw
+    │   ├── transaction/    ← Ledger
+    │   └── worker/         ← Background jobs
+    │
+    ├── packages/           ← Shared libraries
+    │   ├── common/         ← Errors, logger, utils
+    │   ├── redis/          ← Redis wrapper
+    │   └── prisma/         ← DB client & schema
+    │
+    └── package.json        ← concurrently runner
