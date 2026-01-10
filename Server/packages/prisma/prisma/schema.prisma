@@ -5,9 +5,10 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
+
+
 
 datasource db {
   provider = "postgresql"
@@ -17,5 +18,31 @@ model User {
   id        Int     @id @default(autoincrement())
   email     String  @unique
   password  String
+
+  name      String?
+  phone     String? @unique
+
   verified  Boolean @default(false)
+  blocked   Boolean @default(false)
+
+  role      Role    @default(USER)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  wallets   Wallet[]
 }
+
+model Wallet {
+  id        Int    @id @default(autoincrement())
+  userId    Int    @unique
+  balance   Float  @default(0)
+
+  user      User   @relation(fields: [userId], references: [id])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
