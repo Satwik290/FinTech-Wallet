@@ -4,8 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "dev": "tsx src/server.ts",
+  "build": "tsc",
+  "lint": "eslint src --fix",
+  "format": "prettier --write src"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",

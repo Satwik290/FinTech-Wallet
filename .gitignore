@@ -1,0 +1,22 @@
+# Node
+**/node_modules/
+**/dist/
+
+# Env
+**/.env
+**/.env.*
+
+# Prisma
+**/prisma/dev.db
+**/prisma/migrations/
+
+# Logs
+**/*.log
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Redis dump
+dump.rdb
